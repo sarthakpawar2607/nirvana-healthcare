@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIRVANA — AI-Powered Digital Healthcare Ecosystem</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tab-active {
+      background-color: #0D9488;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="bg-[#0F172A] text-white border-b border-slate-800 sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-400 to-teal-600 flex items-center justify-center font-bold text-lg text-slate-950 shadow-md">
+          N
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight">NIRVANA</h1>
+            <span class="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30">
+              Synthetic Demo
+            </span>
+          </div>
+          <p class="text-xs text-slate-400">Personal Medical Record &amp; History-Aware Information Prototype</p>
+        </div>
+      </div>
+
+      <!-- Profile Switcher & Actions -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center bg-slate-800/90 border border-slate-700 rounded-lg px-2.5 py-1.5">
+          <span class="text-xs text-slate-400 mr-2">Active Profile:</span>
+          <select id="profileSelect" onchange="switchProfile()" class="bg-transparent text-sm font-medium text-white focus:outline-none cursor-pointer">
+          </select>
+        </div>
+        <button onclick="openNewProfileModal()" class="text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 px-3 py-2 rounded-lg transition">
+          + New Profile
+        </button>
+        <button onclick="resetDemoData()" class="text-xs font-medium bg-slate-800 hover:bg-slate-700 text-amber-300 border border-slate-700 px-3 py-2 rounded-lg transition" title="Restore original synthetic records">
+          Reset Demo Data
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Persistent Non-Diagnostic Safety Banner -->
+  <div class="bg-amber-50 border-b border-amber-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-start sm:items-center justify-between gap-3">
+      <div class="flex items-start sm:items-center gap-2.5 text-xs text-amber-900">
+        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full bg-amber-200 text-amber-900 font-bold shrink-0">!</span>
+        <p>
+          <strong>Educational Prototype Notice:</strong> All pre-loaded profiles and records are <strong>fictional synthetic examples</strong>. NIRVANA organizes personal health records and performs keyword-overlap lookup only—it does <strong>not</strong> diagnose diseases, prescribe treatments, or replace professional medical care.
+        </p>
+      </div>
+      <span class="hidden md:inline-block text-[11px] font-medium text-amber-800 bg-amber-100 px-2.5 py-1 rounded-md border border-amber-200 shrink-0">
+        Local Browser Session
+      </span>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Patient Summary Card -->
+    <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full" id="patientIdBadge">PAT-SYN-001</span>
+          <span class="text-xs text-slate-500" id="patientMeta">Age Group: Adult (26–40) • Blood Group: O+</span>
+        </div>
+        <h2 class="text-2xl font-bold text-slate-900" id="patientName">Maya Lin (Synthetic)</h2>
+        <p class="text-sm text-slate-600" id="patientBio">Fictional outpatient record set demonstrating seasonal allergy tracking, lab metadata, and prescription notes.</p>
+      </div>
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <button onclick="switchTab('records'); openAddRecordModal();" class="bg-[#0D9488] hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition flex items-center gap-1.5">
+          <span>+</span> Add Health Record
+        </button>
+        <button onclick="switchTab('symptoms')" class="bg-[#0F172A] hover:bg-slate-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl shadow-sm transition">
+          Symptom &amp; History Lookup
+        </button>
+      </div>
+    </section>
+
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Total Records</span>
+          <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-600 flex items-center justify-center font-bold text-sm">R</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-2" id="kpiTotal">0</p>
+        <p class="text-xs text-slate-500 mt-0.5">Chronological entries stored</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Allergy Flags</span>
+          <span class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center font-bold text-sm">A</span>
+        </div>
+        <p class="text-2xl font-bold text-rose-600 mt-2" id="kpiAllergies">0</p>
+        <p class="text-xs text-slate-500 mt-0.5" id="kpiAllergyNote">Explicitly tracked</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Prescriptions &amp; Labs</span>
+          <span class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm">P</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-2" id="kpiRxReports">0</p>
+        <p class="text-xs text-slate-500 mt-0.5">User-logged notes &amp; metadata</p>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 card-hover">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Symptom Logs</span>
+          <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm">S</span>
+        </div>
+        <p class="text-2xl font-bold text-slate-900 mt-2" id="kpiSymptoms">0</p>
+        <p class="text-xs text-slate-500 mt-0.5">Saved symptom queries</p>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex flex-wrap gap-2 bg-white p-1.5 rounded-2xl border border-slate-200 shadow-sm">
+      <button id="tab-overview" onclick="switchTab('overview')" class="tab-active px-4 py-2 rounded-xl text-sm font-semibold transition">
+        Overview
+      </button>
+      <button id="tab-records" onclick="switchTab('records')" class="text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold transition">
+        Medical Records
+      </button>
+      <button id="tab-symptoms" onclick="switchTab('symptoms')" class="text-slate-600 hover:bg-slate-100 px-4 py-2 rounded-xl text-sm font-semibold transition">
+        Symptom Checker &amp; Insights
+      </button>
+    </nav>
+
+    <!-- VIEW 1: OVERVIEW -->
+    <div id="view-overview" class="space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <!-- Recent Timeline -->
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Recent Health Timeline</h3>
+              <p class="text-xs text-slate-500">Date-ordered personal records (unknown dates preserved without guessing)</p>
+            </div>
+            <button onclick="switchTab('records')" class="text-xs font-semibold text-teal-700 hover:text-teal-800">
+              View All &rarr;
+            </button>
+          </div>
+          <div id="overviewTimeline" class="space-y-3"></div>
+        </div>
+
+        <!-- Right Column: Allergy Watch + Reserved Modular Slot -->
+        <div class="space-y-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-1">Allergy Watchlist</h3>
+            <p class="text-xs text-slate-500 mb-3">Unconfirmed entries are flagged clearly</p>
+            <div id="allergyWatchlist" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Reserved Empty Modular Extension Slot -->
+          <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-6 flex flex-col items-center justify-center text-center min-h-[165px]">
+            <div class="w-9 h-9 rounded-full border border-dashed border-slate-400 flex items-center justify-center text-slate-400 text-lg mb-2">
+              +
+            </div>
+            <p class="text-xs font-medium text-slate-400">Reserved Module Slot</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIEW 2: MEDICAL RECORDS -->
+    <div id="view-records" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Structured Medical History</h3>
+            <p class="text-xs text-slate-500">Filter by category or search keywords across conditions, prescriptions, reports, and allergies</p>
+          </div>
+          <button onclick="openAddRecordModal()" class="bg-[#0D9488] hover:bg-teal-700 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition self-start md:self-auto">
+            + Add New Entry
+          </button>
+        </div>
+
+        <!-- Search & Category Filter Bar -->
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            type="text"
+            id="recordSearchInput"
+            oninput="renderRecordsTable()"
+            placeholder="Search by title, keyword, medicine, or notes..."
+            class="flex-1 text-sm border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+          <select
+            id="recordCategoryFilter"
+            onchange="renderRecordsTable()"
+            class="text-sm border border-slate-300 rounded-xl px-3.5 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+          >
+            <option value="ALL">All Categories</option>
+            <option value="Condition">Conditions</option>
+            <option value="Prescription">Prescriptions</option>
+            <option value="Report">Lab Reports</option>
+            <option value="Allergy">Allergies</option>
+          </select>
+        </div>
+
+        <!-- Records List -->
+        <div id="recordsTableContainer" class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden"></div>
+      </div>
+
+      <!-- Secondary Reserved Slot -->
+      <div class="rounded-2xl border-2 border-dashed border-slate-300 bg-slate-50/70 p-5 flex items-center justify-center text-center min-h-[96px]">
+        <span class="text-xs font-medium text-slate-400">+ Open Extension Container</span>
+      </div>
+    </div>
+
+    <!-- VIEW 3: SYMPTOM CHECKER & INSIGHTS -->
+    <div id="view-symptoms" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Form -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
+          <div>
+            <h3 class="text-base font-bold text-slate-900">Symptom Entry</h3>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Records your own symptom description and matches normalized keywords against your stored history.
+            </p>
+          </div>
+
+          <!-- Quick Try Sample Chips -->
+          <div>
+            <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1.5">Try a Sample Symptom:</span>
+            <div class="flex flex-wrap gap-1.5">
+              <button type="button" onclick="fillSampleSymptom('Sneezing, itchy eyes, and nasal congestion for 3 days', '3 days', 'Mild')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 transition">
+                Seasonal sneezing &amp; itchy eyes
+              </button>
+              <button type="button" onclick="fillSampleSymptom('Mild fatigue and low vitamin levels follow-up', '1 week', 'Mild')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 transition">
+                Fatigue &amp; lab follow-up
+              </button>
+              <button type="button" onclick="fillSampleSymptom('Skin rash after starting new antibiotic tablet', '1 day', 'Moderate')" class="text-xs bg-slate-100 hover:bg-teal-50 hover:text-teal-700 text-slate-700 px-2.5 py-1 rounded-lg border border-slate-200 transition">
+                Skin rash / medication reaction
+              </button>
+            </div>
+          </div>
+
+          <form id="symptomForm" onsubmit="handleSymptomSubmit(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Symptom Description *</label>
+              <textarea
+                id="symptomText"
+                rows="3"
+                placeholder="Describe what you are experiencing (e.g., sneezing, headache, fatigue)..."
+                class="w-full text-sm border border-slate-300 rounded-xl p-3 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              ></textarea>
+              <p id="symptomError" class="hidden text-xs text-rose-600 mt-1">Please enter a symptom description before running lookup.</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Duration</label>
+                <input
+                  type="text"
+                  id="symptomDuration"
+                  placeholder="e.g., 2 days or Unknown"
+                  class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
+                />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Self-Reported Severity</label>
+                <select id="symptomSeverity" class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+                  <option value="Mild">Mild</option>
+                  <option value="Moderate">Moderate</option>
+                  <option value="Severe / Urgent">Severe / Urgent</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Optional Notes</label>
+              <input
+                type="text"
+                id="symptomNotes"
+                placeholder="Triggers, time of day, or questions for doctor..."
+                class="w-full text-sm border border-slate-300 rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-500"
+              />
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="submit" class="flex-1 bg-[#0D9488] hover:bg-teal-700 text-white text-sm font-semibold py-2.5 px-4 rounded-xl shadow-sm transition">
+                Retrieve Related History
+              </button>
+              <button type="button" onclick="saveCurrentSymptomToLog()" id="saveSymptomBtn" class="hidden bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-2.5 px-3.5 rounded-xl transition">
+                Save to Log
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Side-by-Side Output Separating User Facts from General Info -->
+        <div class="lg:col-span-7 space-y-4">
+          <div id="symptomEmptyState" class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 mx-auto flex items-center justify-center font-bold text-lg">
+              ?
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">No Symptom Queried Yet</h4>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Enter a symptom on the left or click one of the sample symptom chips to see how NIRVANA retrieves matching historical records separately from general non-diagnostic guidance.
+            </p>
+          </div>
+
+          <div id="symptomResultsWrapper" class="hidden space-y-4">
+            <!-- Card A: User Facts & Matched History -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">Section 1 • User Facts &amp; Retrieved History</span>
+                  <h4 class="text-sm font-bold text-slate-900 mt-0.5">Matched Personal Records</h4>
+                </div>
+                <span id="extractedKeywordsBadge" class="text-[11px] bg-slate-100 text-slate-700 px-2.5 py-1 rounded-lg font-medium"></span>
+              </div>
+
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs space-y-1">
+                <p><strong class="text-slate-700">Entered Symptom:</strong> <span id="outSymptomText" class="text-slate-900"></span></p>
+                <p><strong class="text-slate-700">Duration &amp; Severity:</strong> <span id="outSymptomMeta" class="text-slate-700"></span></p>
+              </div>
+
+              <div id="matchedHistoryList" class="space-y-2.5"></div>
+            </div>
+
+            <!-- Card B: General Non-Diagnostic Guidance -->
+            <div class="bg-slate-900 text-white rounded-2xl p-5 shadow-sm space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+                <div>
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">Section 2 • General Informational Guidance</span>
+                  <h4 class="text-sm font-bold mt-0.5">Preparation &amp; Ne
