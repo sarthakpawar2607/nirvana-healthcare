@@ -13,4 +13,3 @@
 - **Institution:** MIT Academy of Engineering, Alandi (D), Pune — Department of Computer Science & Engineering (AI & ML), AY 2026–27
 - **Team:** Litesh Sharma, Jayesh Gorle, Sarthak Pawar, and Sujay Bhoi
 - **Project Guides:** Khushal Khairnar and Krunal Pawar
--
